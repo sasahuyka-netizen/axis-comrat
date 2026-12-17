@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e2525"><title>Админ-панель — AXIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+  <script defer src="admin.js"></script>
+</head>
+<body class="admin-body">
+  <header class="admin-header"><a class="brand" href="index.html"><span class="brand-mark">A</span><span>AXIS<span class="brand-dot">.</span><small>АДМИН-ПАНЕЛЬ</small></span></a><a href="index.html">← На сайт</a></header>
+  <main class="admin-wrap">
+    <div class="admin-intro"><h1>Управление сайтом</h1><p>Добавляй события, фотографии и обновляй информацию о центре.</p></div>
+    <div class="admin-warning"><strong>Настройка один раз.</strong> Сайт хранит записи в файле GitHub Pages. Для публикации изменений понадобится личный токен GitHub с доступом только к этому репозиторию. Токен остаётся в этой вкладке и не сохраняется.</div>
+    <section class="admin-panel"><h2>Подключение к сайту</h2><div class="admin-grid">
+      <label class="admin-field">GitHub username<input id="owner" placeholder="например, axis-comrat"></label>
+      <label class="admin-field">Имя репозитория<input id="repo" value="axis-comrat"></label>
+      <label class="admin-field">Ветка<input id="branch" value="main"></label>
+      <label class="admin-field">Токен доступа<input id="token" class="token-input" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+    </div><div class="admin-controls"><button class="admin-button" id="load-button">Загрузить данные</button><span class="admin-status" id="connection-status">Укажи данные репозитория и токен.</span></div><p class="admin-small">Создай Fine-grained personal access token для своего репозитория и разреши ему только Contents: Read and write. Не отправляй этот токен другим людям.</p></section>
+    <section class="admin-panel"><h2>О центре</h2><label class="admin-field">Текст на главной<textarea id="about" rows="4"></textarea></label><div class="admin-grid" style="margin-top:14px"><label class="admin-field">Email для идей посетителей<input id="idea-email" type="email" placeholder="name@example.com"></label><div class="admin-field"><span>Форма предложений</span><div class="admin-small">После добавления email на сайте появится кнопка, которая откроет письмо с идеей.</div></div></div><div class="admin-controls"><button class="admin-button" id="save-about">Сохранить информацию</button><span class="admin-status" id="about-status"></span></div></section>
+    <section class="admin-panel"><h2>События</h2><div class="admin-grid">
+      <label class="admin-field">Название<input id="event-title" maxlength="120" placeholder="Например, творческая мастерская"></label>
+      <label class="admin-field">Дата<input id="event-date" type="date"></label>
+      <label class="admin-field">Статус<select id="event-status"><option value="upcoming">Предстоящее</option><option value="past">Прошедшее</option></select></label>
+      <label class="admin-field">Раздел / тип события<input id="event-category" maxlength="50" placeholder="Встреча, мастерская…"></label>
+      <label class="admin-field full">Краткое описание<textarea id="event-description" rows="3" maxlength="300" placeholder="Что будет происходить?"></textarea></label>
+      <label class="admin-field">Место проведения<input id="event-location" maxlength="100" placeholder="Комрат"></label>
+      <label class="admin-field">Путь к фото<input id="event-image" placeholder="Добавь фотографию ниже"></label>
+    </div><div class="admin-controls"><button class="admin-button secondary" id="new-event">Новое событие</button><button class="admin-button" id="save-event">Сохранить событие</button><span class="admin-status" id="event-status-text"></span></div><div class="event-admin-list" id="event-admin-list"></div></section>
+    <section class="admin-panel"><h2>Добавить фотографию</h2><div class="upload-row"><input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><button class="admin-button secondary" id="upload-photo">Загрузить фото</button><span class="admin-status" id="upload-status"></span></div><p class="admin-small">Файл будет добавлен в папку сайта. Для быстрой загрузки выбери изображение до 4 МБ. После загрузки скопируй его путь в поле события, если это фото к конкретному событию.</p><div id="photo-list" class="event-admin-list"></div></section>
+    <section class="admin-panel"><h2>Как включить публикацию</h2><ol class="admin-small"><li>Создай бесплатный аккаунт на GitHub и репозиторий с именем <code>axis-comrat</code> (или укажи своё имя репозитория выше).</li><li>Добавь файлы сайта и включи GitHub Pages в настройках репозитория: Settings → Pages → Deploy from a branch → main → /(root).</li><li>Создай fine-grained token для этого репозитория с правом Contents: Read and write. Вставь token и GitHub username здесь.</li><li>Нажми «Загрузить данные», чтобы проверить подключение. После изменения контента GitHub Pages обновит сайт автоматически.</li></ol><p class="admin-small">Для работы формы предложений укажи действующий email центра в блоке выше.</p></section>
+  </main>
+</body>
+</html>
