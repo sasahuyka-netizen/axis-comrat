@@ -123,6 +123,13 @@ async function uploadAsset(inputSelector, statusSelector) {
 
 buildPageEditor();
 $("#load-button").addEventListener("click", loadRemote);
+$("#toggle-token").addEventListener("click", () => {
+  const field = $("#token"), show = field.type === "password";
+  field.type = show ? "text" : "password";
+  $("#toggle-token").textContent = show ? "Скрыть" : "Показать";
+  $("#toggle-token").setAttribute("aria-pressed", String(show));
+  field.focus();
+});
 $("#save-all").addEventListener("click", async () => {
   try { readEditor(); status("#connection-status", "Сохраняю изменения…"); await saveRemote(); status("#connection-status", "Готово! Сайт обновится через минуту или две."); }
   catch (error) { status("#connection-status", error.message, true); }
