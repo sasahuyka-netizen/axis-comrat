@@ -1,0 +1,5 @@
+:root{--paper:#070b18;--surface:#111936;--ink:#eef4ff;--muted:#a7b4d6;--line:#2a356a;--orange:#9d5cff;--blue:#3b7bff;--green:#7ed321;color-scheme:dark}
+body.admin-body{background:#070b18;color:var(--ink)}
+.admin-body :is(.admin-panel,.admin-card-edit,.admin-header,.admin-savebar,.admin-mobile-guide,.admin-intro,.admin-tabs,.admin-event-row){background:var(--surface);color:var(--ink);border-color:var(--line)}
+.admin-body :is(input,textarea,select){background:#070b18;color:var(--ink);border:1px solid var(--line)}
+.admin-body :is(h1,h2,h3,label,p,li,strong){color:var(--ink)}

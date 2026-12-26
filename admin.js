@@ -11,7 +11,7 @@ const DEFAULT = {
     ideas: { title: "Есть идея?\nДавай запустим.", description: "Встреча, мастерская или что-то новое для Комрата — расскажи нам.", cardTitle: "Твоя идея", cardDescription: "Предложи, что сделать вместе" }
   },
   values: [{ title: "Твои идеи важны", description: "Большие перемены начинаются с простого «а что, если?»" }, { title: "Расти вместе", description: "Учись, делись опытом и находи людей, которые поддержат." }, { title: "Действуй рядом", description: "Создавай перемены здесь — в своём городе и сообществе." }],
-  colors: { paper: "#f3f7f6", ink: "#142137", orange: "#ff762e", blue: "#2874db", green: "#64c875", violet: "#9275ed" }, events: [], photos: []
+  colors: {"paper": "#070b18", "ink": "#eef4ff", "orange": "#ff8a1f", "blue": "#3b7bff", "green": "#7ed321", "violet": "#9d5cff"}, events: [], photos: []
 };
 let content = structuredClone(DEFAULT), contentSha = null, connected = false, editingIndex = -1;
 const stored = JSON.parse(localStorage.getItem("axis-repo-settings") || "{}");
@@ -96,10 +96,10 @@ function renderEvents() {
 function fillEvent(index) {
   const event = content.events[index]; editingIndex = index;
   $("#event-title").value = event.title || ""; $("#event-date").value = event.date || ""; $("#event-status").value = event.status === "past" ? "past" : "upcoming";
-  $("#event-category").value = event.category || ""; $("#event-description").value = event.description || ""; $("#event-location").value = event.location || ""; $("#event-image").value = event.image || "";
+  $("#event-category").value = event.category || ""; $("#event-description").value = event.description || ""; $("#event-location").value = event.location || ""; $("#event-image").value = event.image || ""; $("#event-link").value = event.link || "";
   $("#save-event").textContent = "Обновить событие"; $("#event-title").focus();
 }
-function clearEventForm() { editingIndex = -1; ["#event-title", "#event-date", "#event-category", "#event-description", "#event-location", "#event-image"].forEach(id => $(id).value = ""); $("#event-status").value = "upcoming"; $("#save-event").textContent = "Добавить событие"; }
+function clearEventForm() { editingIndex = -1; ["#event-title", "#event-date", "#event-category", "#event-description", "#event-location", "#event-image", "#event-link"].forEach(id => $(id).value = ""); $("#event-status").value = "upcoming"; $("#save-event").textContent = "Добавить событие"; }
 function renderPhotos() {
   const host = $("#photo-list");
   host.innerHTML = content.photos.length ? content.photos.map((photo, index) => `<div class="admin-event-row"><div class="admin-photo-row"><img src="${escapeHtml(photo.src)}" alt=""><span><strong>${escapeHtml(photo.alt || "Фотография")}</strong><br>${escapeHtml(photo.src)}</span></div><button data-delete-photo="${index}">Убрать</button></div>`).join("") : `<p class="admin-small">Фотографий пока нет.</p>`;
@@ -138,7 +138,7 @@ $("#new-event").addEventListener("click", clearEventForm);
 $("#save-event").addEventListener("click", async () => {
   try {
     requireConnection(); readEditor();
-    const event = { title: $("#event-title").value.trim(), date: $("#event-date").value, status: $("#event-status").value, category: $("#event-category").value.trim(), description: $("#event-description").value.trim(), location: $("#event-location").value.trim(), image: $("#event-image").value.trim() };
+    const event = { title: $("#event-title").value.trim(), date: $("#event-date").value, status: $("#event-status").value, category: $("#event-category").value.trim(), description: $("#event-description").value.trim(), location: $("#event-location").value.trim(), image: $("#event-image").value.trim(), link: $("#event-link").value.trim() };
     if (!event.title) throw new Error("Добавь название события.");
     if (editingIndex < 0) content.events.unshift(event); else content.events[editingIndex] = event;
     clearEventForm(); renderEvents(); status("#event-status-text", "Сохраняю событие…"); await saveRemote("Обновить события AXIS"); status("#event-status-text", "Событие опубликовано.");

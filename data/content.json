@@ -3,9 +3,9 @@
   "brandCaption": "МОЛОДЁЖНЫЙ ЦЕНТР",
   "city": "Комрат",
   "footerText": "Место для молодых людей",
-  "location": "Комрат, Молдова",
+  "location": "Комрат, ул. Островского, 2А",
   "ideaEmail": "",
-  "instagram": "",
+  "instagram": "https://www.instagram.com/axis_center/",
   "telegram": "",
   "logo": "axis-logo.jpg",
   "hero": {
@@ -62,12 +62,12 @@
     }
   ],
   "colors": {
-    "paper": "#f3f7f6",
-    "ink": "#142137",
-    "orange": "#ff762e",
-    "blue": "#2874db",
-    "green": "#64c875",
-    "violet": "#9275ed"
+    "paper": "#070b18",
+    "ink": "#eef4ff",
+    "orange": "#ff8a1f",
+    "blue": "#3b7bff",
+    "green": "#7ed321",
+    "violet": "#9d5cff"
   },
   "events": [],
   "photos": []
