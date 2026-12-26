@@ -16,3 +16,11 @@ const c=e.target.closest?.('.card,.icons button');if(last&&last!==c)last.style.t
 const hero=document.querySelector('.hero');
 if(hero){const t=document.createElement('div');t.className='ticker';t.innerHTML='<span>'+'🍿 Кино 🖌️ Творчество ⚡ Проекты 🧠 Тренинги 🎧 Музыка '.repeat(8)+'</span>';hero.after(t)}
 })();
+(()=>{
+const re=/(\p{Extended_Pictographic}\uFE0F?)/u;
+const wrap=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),list=[];while(w.nextNode())list.push(w.currentNode);
+for(const t of list){const p=t.parentElement;if(!p||p.closest('.em,script,style,textarea,#bg svg')||!re.test(t.data))continue;
+t.replaceWith(...t.data.split(re).map((s,i)=>{if(!(i%2))return s;const e=document.createElement('span');e.className='em';e.textContent=s;return e}))}};
+wrap(document.body);
+new MutationObserver(m=>m.forEach(r=>r.target.isConnected&&wrap(r.target))).observe(document.body,{childList:true,subtree:true});
+})();

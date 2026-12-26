@@ -27,3 +27,7 @@ h1,h2{background:linear-gradient(90deg,#ffb13b,#ff4fa3,#9d7cff,#22d3ee,#9be02c,#
 @keyframes glow{50%{box-shadow:0 0 90px #22d3eecc,0 30px 40px #0009;scale:1.05}}
 .orbit a{position:absolute;left:50%;top:50%;width:80px;height:80px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;font-size:11px;font-weight:600;line-height:1.2;border:2px solid #ffffff88;background:radial-gradient(circle at 30% 25%,#ffffffaa,var(--c) 38%,#141a44);box-shadow:0 14px 24px #0009;text-shadow:0 1px 4px #000;-webkit-user-drag:none}
 .orbit a i{font-style:normal;font-size:32px}.orbit a:hover,.orbit a:focus-visible{border-color:#fff;box-shadow:0 0 30px var(--c)}
+.em{display:inline-block;filter:saturate(.45) brightness(.88);pointer-events:none}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+.jump{position:sticky;top:8px;z-index:6;display:flex;gap:8px;overflow-x:auto;margin-top:20px;padding:8px;border-radius:30px;background:#101838ee;border:1px solid #43549a}
+.jump a{flex:1;white-space:nowrap;text-align:center;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:22px}.jump a:hover{background:#9d5cff55}
