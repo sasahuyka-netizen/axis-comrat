@@ -7,8 +7,6 @@ a{color:inherit}.brand{text-decoration:none;font:800 20px Unbounded,sans-serif}.
 h1,h2{font-family:Unbounded,sans-serif;line-height:1.15;white-space:pre-line}h1{font-size:clamp(30px,5.5vw,58px)}h2{font-size:24px;margin:56px 0 20px}
 p{margin:14px 0}.top{padding:30px 0}
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;min-height:65vh}
-.cube{width:100%;overflow:visible}.cube a{cursor:pointer;transition:transform .25s}.cube a:hover,.cube a:focus-visible{transform:translateY(-9px);filter:drop-shadow(0 0 18px #7aa2ff)}
-.cube text{fill:#fff;font:600 17px Unbounded,sans-serif;text-anchor:middle}
 .btn,.chips button{display:inline-block;border:2px solid transparent;border-radius:14px;padding:12px 20px;margin:4px 0;background:linear-gradient(110deg,var(--violet),var(--blue));color:#fff;font:600 15px Onest,sans-serif;text-decoration:none;cursor:pointer}
 .ghost,.chips button{background:#ffffff0a;border-color:#43549a}.chips .on{background:var(--violet)}.small{padding:8px 14px}
 .icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
