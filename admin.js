@@ -11,7 +11,7 @@ const DEFAULT = {
     ideas: { title: "Есть идея?\nДавай запустим.", description: "Встреча, мастерская или что-то новое для Комрата — расскажи нам.", cardTitle: "Твоя идея", cardDescription: "Предложи, что сделать вместе" }
   },
   values: [{ title: "Твои идеи важны", description: "Большие перемены начинаются с простого «а что, если?»" }, { title: "Расти вместе", description: "Учись, делись опытом и находи людей, которые поддержат." }, { title: "Действуй рядом", description: "Создавай перемены здесь — в своём городе и сообществе." }],
-  colors: {"paper": "#070b18", "ink": "#eef4ff", "orange": "#ff8a1f", "blue": "#3b7bff", "green": "#7ed321", "violet": "#9d5cff"}, events: [], photos: []
+  colors: {"paper": "#f5f6fb", "ink": "#171a2e", "orange": "#e8763a", "blue": "#2f6fd6", "green": "#2e9e77", "violet": "#5b4bd6"}, events: [], photos: []
 };
 let content = structuredClone(DEFAULT), contentSha = null, connected = false, editingIndex = -1;
 const stored = JSON.parse(localStorage.getItem("axis-repo-settings") || "{}");

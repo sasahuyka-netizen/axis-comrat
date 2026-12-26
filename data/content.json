@@ -7,7 +7,7 @@
   "ideaEmail": "",
   "instagram": "https://www.instagram.com/axis_center/",
   "telegram": "",
-  "logo": "logo.svg",
+  "logo": "axis-logo.jpg",
   "hero": {
     "kicker": "КОМРАТ · МЕСТО ДЛЯ ТВОИХ ИДЕЙ",
     "title": "Твоя идея\nначинается здесь.",
@@ -62,12 +62,12 @@
     }
   ],
   "colors": {
-    "paper": "#070b18",
-    "ink": "#eef4ff",
-    "orange": "#ff8a1f",
-    "blue": "#3b7bff",
-    "green": "#7ed321",
-    "violet": "#9d5cff"
+    "paper": "#f5f6fb",
+    "ink": "#171a2e",
+    "orange": "#e8763a",
+    "blue": "#2f6fd6",
+    "green": "#2e9e77",
+    "violet": "#5b4bd6"
   },
   "events": [],
   "photos": []

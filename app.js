@@ -13,8 +13,8 @@ function events(){
 }
 function render(){
   const c=data,put=(el,v)=>{if(v)el.textContent=v};
-  if(c.colors&&!['#100a1d','#f3f7f6'].includes(c.colors.paper))for(const[k,v]of Object.entries(c.colors))document.documentElement.style.setProperty('--'+k,v);
-  $$('[data-logo]').forEach(i=>i.src=c.logo||'logo.svg');
+  if(c.colors&&!['#100a1d','#f3f7f6','#070b18'].includes(c.colors.paper))for(const[k,v]of Object.entries(c.colors))document.documentElement.style.setProperty('--'+k,v);
+  $$('[data-logo]').forEach(i=>i.src=c.logo||'axis-logo.jpg');
   $$('[data-hero]').forEach(e=>put(e,c.hero?.[e.dataset.hero]));
   $$('[data-title]').forEach(e=>put(e,c.pages?.[e.dataset.title]?.title));
   $$('[data-desc]').forEach(e=>put(e,c.pages?.[e.dataset.desc]?.description));
