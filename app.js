@@ -223,3 +223,13 @@ fetch('data/content.json?'+Date.now()).then(r=>r.json()).then(j=>{data={...data,
   applyPalette(palettes[saved.palette] ? saved.palette : "lavender");
   applyEmoji(emojis.includes(saved.emoji) ? saved.emoji : "✨");
 })();
+
+;(() => {
+  const footer = document.querySelector("footer");
+  if (!footer || document.querySelector(".axis-bogdan-signoff")) return;
+  const signoff = document.createElement("p");
+  signoff.className = "axis-bogdan-signoff";
+  signoff.textContent = "Богдан лучший бог наш";
+  signoff.style.cssText = "width:min(1080px,calc(100% - 40px));box-sizing:border-box;margin:36px auto 124px;padding:clamp(32px,6vw,64px) 24px;border:1px solid rgba(141,99,221,.25);border-radius:30px;background:radial-gradient(90% 120% at 100% 0%,rgba(141,99,221,.20),transparent 58%),linear-gradient(135deg,rgba(141,99,221,.12),rgba(105,118,232,.07),rgba(85,188,138,.10));box-shadow:0 18px 46px rgba(34,27,70,.12);text-align:center;font-family:Unbounded,Onest,system-ui,sans-serif;font-size:clamp(30px,6vw,62px);font-weight:800;line-height:1.12;letter-spacing:-.035em;color:var(--ink);";
+  footer.after(signoff);
+})();
